@@ -1,144 +1,18 @@
-// import React, { useContext } from 'react';
-// import { Layout, Menu, Button, Avatar, Typography, Space, Divider } from 'antd';
-// import { useNavigate, Outlet, useLocation } from 'react-router-dom';
-// import { AuthContext } from '../context/AuthContext';
-// import {
-//     BarChartOutlined, TeamOutlined, UserOutlined,
-//     MedicineBoxOutlined, FileTextOutlined, LogoutOutlined, 
-//     SolutionOutlined, DollarOutlined, CalendarOutlined,
-//     BellOutlined
-// } from '@ant-design/icons';
-
-// const { Header, Sider, Content } = Layout;
-// const { Text } = Typography;
-
-// const MainLayout = () => {
-//     const { user, logout } = useContext(AuthContext);
-//     const navigate = useNavigate();
-//     const location = useLocation();
-
-//     // Menu Item
-//     const getMenuItems = () => {
-//         const items = [
-//             { key: '/', icon: <BarChartOutlined />, label: 'Báo cáo & Thống kê' },
-//             { key: '/patients', icon: <UserOutlined />, label: 'Bệnh nhân' },
-//             { key: '/doctors', icon: <TeamOutlined />, label: 'Bác sĩ' },
-//             { key: '/appointments', icon: <CalendarOutlined />, label: 'Lịch hẹn' },
-//             { key: '/invoices', icon: <DollarOutlined />, label: 'Hóa đơn' },
-//         ];
-
-//         // Nhóm Quản trị (Chỉ Admin/Doctor thấy tùy quyền)
-//         if (user?.role === 'ROLE_ADMIN' || user?.role === 'ROLE_DOCTOR') {
-//             items.push({ type: 'group', label: 'CHUYÊN MÔN LÂM SÀNG', children: [
-//                 { key: '/medical-records', icon: <SolutionOutlined />, label: 'Bệnh án' },
-//                 { key: '/prescriptions', icon: <MedicineBoxOutlined />, label: 'Đơn thuốc' }
-//             ]});
-//         }
-
-//         if (user?.role === 'ROLE_ADMIN') {
-//             items.push({ type: 'group', label: 'QUẢN TRỊ HỆ THỐNG', children: [
-//                 { key: '/medicines', icon: <MedicineBoxOutlined />, label: 'Kho thuốc' },
-//                 { key: '/users', icon: <TeamOutlined />, label: 'Tài khoản nhân sự' },
-//             ]});
-//         }
-//         return items;
-//     };
-
-//     return (
-//         <Layout style={{ minHeight: '100vh', backgroundColor: '#f4f7fe' }}>
-            
-//             {/* SIDER TRẮNG (Theo Design mới) */}
-//             <Sider 
-//                 theme="light" 
-//                 width={260}
-//                 style={{
-//                     height: '100vh', position: 'fixed', left: 0, top: 0, bottom: 0,
-//                     borderRight: '1px solid #f0f0f0', display: 'flex', flexDirection: 'column'
-//                 }}
-//             >
-//                 {/* Logo */}
-//                 <div style={{ padding: '24px 24px 12px 24px', display: 'flex', alignItems: 'center', gap: '10px' }}>
-//                     <div style={{ background: '#00b578', padding: '6px', borderRadius: '8px', color: '#fff' }}>
-//                         <BarChartOutlined style={{ fontSize: '18px' }}/>
-//                     </div>
-//                     <span style={{ fontSize: '20px', fontWeight: 'bold', color: '#00b578' }}>CLINIC PRO</span>
-//                 </div>
-
-//                 {/* Danh sách Menu (Cuộn được nếu dài) */}
-//                 <div style={{ flex: 1, overflowY: 'auto' }}>
-//                     <Menu 
-//                         mode="inline" 
-//                         selectedKeys={[location.pathname]} 
-//                         items={getMenuItems()} 
-//                         onClick={({ key }) => navigate(key)}
-//                         style={{ borderRight: 'none', padding: '0 12px' }}
-//                         // Customize CSS cho item đang active thành màu xanh
-//                         className="custom-menu"
-//                     />
-//                 </div>
-
-//                 {/* Phần Thông tin User & Nút Đăng xuất ở Đáy Sider */}
-//                 <div style={{ padding: '20px', borderTop: '1px solid #f0f0f0', backgroundColor: '#fafafa' }}>
-//                     <div style={{ marginBottom: '16px' }}>
-//                         <Text strong style={{ fontSize: '15px', display: 'block' }}>{user?.username}</Text>
-//                         <Text type="secondary" style={{ fontSize: '12px' }}>Vai trò: {user?.role}</Text>
-//                     </div>
-//                     <Button danger block icon={<LogoutOutlined />} onClick={() => { logout(); navigate('/login'); }} style={{ background: '#fff0f6', borderColor: '#ffadd2', color: '#eb2f96' }}>
-//                         Đăng xuất
-//                     </Button>
-//                 </div>
-//             </Sider>
-
-//             {/* VÙNG NỘI DUNG CHÍNH */}
-//             <Layout style={{ marginLeft: 260, backgroundColor: '#f4f7fe' }}>
-                
-//                 {/* HEADER TRẮNG GỌN GÀNG */}
-//                 <Header style={{ 
-//                     background: '#fff', padding: '0 32px', display: 'flex', 
-//                     justifyContent: 'space-between', alignItems: 'center',
-//                     position: 'sticky', top: 0, zIndex: 1, borderBottom: '1px solid #f0f0f0', height: '72px'
-//                 }}>
-//                     {/* Tiêu đề trang động dựa trên Route */}
-//                     <h2 style={{ margin: 0, fontSize: '20px', fontWeight: 600, color: '#1f2937' }}>
-//                         {location.pathname === '/' ? 'Báo cáo & Thống kê (Analytics)' : 'Quản lý Hệ thống'}
-//                     </h2>
-
-//                     {/* Menu phải (Avatar + Notification) */}
-//                     <Space size="large">
-//                         <Button type="text" icon={<BellOutlined style={{ fontSize: '20px', color: '#9ca3af' }} />} />
-//                         <div style={{ display: 'flex', alignItems: 'center', gap: '12px', borderLeft: '1px solid #f0f0f0', paddingLeft: '24px' }}>
-//                             <div style={{ textAlign: 'right', lineHeight: '1.2' }}>
-//                                 <div style={{ fontSize: '14px', fontWeight: '600' }}>{user?.username}</div>
-//                                 <div style={{ fontSize: '12px', color: '#6b7280' }}>Quản trị viên</div>
-//                             </div>
-//                             <Avatar style={{ backgroundColor: '#00b578', verticalAlign: 'middle' }} size="large">
-//                                 {user?.username?.charAt(0).toUpperCase()}
-//                             </Avatar>
-//                         </div>
-//                     </Space>
-//                 </Header>
-
-//                 <Content style={{ margin: '24px 32px', overflow: 'initial' }}>
-//                     <Outlet />
-//                 </Content>
-                
-//             </Layout>
-//         </Layout>
-//     );
-// };
-
-// export default MainLayout;
-
-
-
 import React, { useContext } from 'react';
-import { Layout, Menu, Button, Popconfirm } from 'antd';
+import { Layout, Menu, Button, Popconfirm, Avatar, ConfigProvider } from 'antd';
 import { useNavigate, Outlet, useLocation } from 'react-router-dom';
 import { AuthContext } from '../context/AuthContext';
 import {
-    DashboardOutlined, TeamOutlined, UserOutlined,
-    MedicineBoxOutlined, FileTextOutlined, LogoutOutlined, 
-    SolutionOutlined, DollarOutlined, CalendarOutlined
+    DashboardOutlined,
+    TeamOutlined,
+    UserOutlined,
+    MedicineBoxOutlined,
+    FileTextOutlined,
+    LogoutOutlined,
+    SolutionOutlined,
+    DollarOutlined,
+    CalendarOutlined,
+    HeartFilled,
 } from '@ant-design/icons';
 
 const { Header, Sider, Content } = Layout;
@@ -148,37 +22,101 @@ const MainLayout = () => {
     const navigate = useNavigate();
     const location = useLocation();
 
+    // Chuyển mã Role sang tiếng Việt hiển thị trên giao diện
+    const getRoleLabel = (role) => {
+        switch (role) {
+            case 'ROLE_ADMIN':
+                return 'Quản trị viên';
+            case 'ROLE_DOCTOR':
+                return 'Bác sĩ';
+            case 'ROLE_RECEPTIONIST':
+                return 'Lễ tân';
+            default:
+                return role || 'Nhân viên';
+        }
+    };
+
+    // Tiêu đề động trên thanh Header theo từng trang
+    const getPageTitle = (pathname) => {
+        const titles = {
+            '/': 'Báo cáo & Thống kê (Analytics)',
+            '/patients': 'Quản lý Bệnh nhân',
+            '/appointments': 'Quản lý Lịch hẹn',
+            '/users': 'Tài khoản nhân sự',
+            '/doctors': 'Đội ngũ Bác sĩ',
+            '/medicines': 'Kho thuốc & Vật tư',
+            '/medical-records': 'Hồ sơ Bệnh án',
+            '/prescriptions': 'Quản lý Đơn thuốc',
+            '/invoices': 'Quản lý Hóa đơn',
+        };
+        return titles[pathname] || 'Hệ thống Quản lý Phòng khám';
+    };
+
     // ==========================================
     // LỌC MENU DỰA TRÊN QUYỀN (ROLE) CỦA USER
     // ==========================================
     const getMenuItems = () => {
         const items = [];
 
-        // 1. DASHBOARD: Chỉ Admin và Lễ tân mới được xem thống kê
+        // 1. DASHBOARD: Chỉ Admin và Lễ tân
         if (user?.role === 'ROLE_ADMIN' || user?.role === 'ROLE_RECEPTIONIST') {
-            items.push({ key: '/', icon: <DashboardOutlined />, label: 'Dashboard' });
+            items.push({
+                key: '/',
+                icon: <DashboardOutlined />,
+                label: 'Báo cáo & Thống kê',
+            });
         }
 
-        // 2. CHUNG: Ai cũng xem được (Bác sĩ cần xem để biết lịch của mình)
-        items.push({ key: '/patients', icon: <UserOutlined />, label: 'Bệnh Nhân' });
-        items.push({ key: '/appointments', icon: <CalendarOutlined />, label: 'Lịch Hẹn' });
+        // 2. CHUNG: Tất cả các vai trò
+        items.push({
+            key: '/patients',
+            icon: <UserOutlined />,
+            label: 'Bệnh nhân',
+        });
+        items.push({
+            key: '/appointments',
+            icon: <CalendarOutlined />,
+            label: 'Lịch hẹn',
+        });
 
-        // 3. ADMIN: Quản trị hệ thống
-        if (user?.role === 'ROLE_ADMIN') {
-            items.push({ key: '/users', icon: <TeamOutlined />, label: 'Tài Khoản' });
-            items.push({ key: '/doctors', icon: <SolutionOutlined />, label: 'Bác Sĩ' });
-            items.push({ key: '/medicines', icon: <MedicineBoxOutlined />, label: 'Kho Thuốc' });
-        }
-
-        // 4. CHUYÊN MÔN: Chỉ Admin và Bác sĩ xử lý Bệnh án & Đơn thuốc
+        // 3. CHUYÊN MÔN: Admin và Bác sĩ
         if (user?.role === 'ROLE_ADMIN' || user?.role === 'ROLE_DOCTOR') {
-            items.push({ key: '/medical-records', icon: <FileTextOutlined />, label: 'Bệnh Án' });
-            items.push({ key: '/prescriptions', icon: <MedicineBoxOutlined />, label: 'Đơn Thuốc' });
+            items.push({
+                key: '/medical-records',
+                icon: <FileTextOutlined />,
+                label: 'Bệnh án',
+            });
+            items.push({
+                key: '/prescriptions',
+                icon: <MedicineBoxOutlined />,
+                label: 'Đơn thuốc',
+            });
         }
 
-        // 5. THU CHI: Chỉ Admin và Lễ tân xử lý Hóa đơn (Bác sĩ bị ẩn mục này)
+        // 4. THU CHI: Admin và Lễ tân
         if (user?.role === 'ROLE_ADMIN' || user?.role === 'ROLE_RECEPTIONIST') {
-            items.push({ key: '/invoices', icon: <DollarOutlined />, label: 'Hóa Đơn' });
+            items.push({
+                key: '/invoices',
+                icon: <DollarOutlined />,
+                label: 'Hóa đơn',
+            });
+        }
+
+        // 5. ADMIN: Nhóm Quản trị hệ thống
+        if (user?.role === 'ROLE_ADMIN') {
+            items.push({
+                type: 'group',
+                label: (
+                    <span style={{ fontSize: '11px', fontWeight: 600, color: '#94a3b8', letterSpacing: '0.5px' }}>
+                        QUẢN TRỊ HỆ THỐNG
+                    </span>
+                ),
+                children: [
+                    { key: '/users', icon: <TeamOutlined />, label: 'Tài khoản nhân sự' },
+                    { key: '/doctors', icon: <SolutionOutlined />, label: 'Bác sĩ' },
+                    { key: '/medicines', icon: <MedicineBoxOutlined />, label: 'Kho thuốc' },
+                ],
+            });
         }
 
         return items;
@@ -189,48 +127,203 @@ const MainLayout = () => {
         navigate('/login');
     };
 
+    const userInitial = user?.username ? user.username.charAt(0).toUpperCase() : 'U';
+
     return (
-        <Layout style={{ minHeight: '100vh' }}>
-            
-            {/* SIDER */}
-            <Sider theme="dark" width={250} style={{ overflow: 'auto', height: '100vh', position: 'fixed', left: 0, top: 0, bottom: 0, backgroundColor: '#001529' }}>
-                <div style={{ height: '64px', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'white', fontSize: '20px', fontWeight: 'bold', borderBottom: '1px solid rgba(255,255,255,0.1)' }}>
-                    CLINIC PRO
+        <Layout style={{ minHeight: '100vh', background: '#f4f7f9' }}>
+            {/* THANH MENU BÊN TRÁI (NỀN TRẮNG - XANH NGỌC) */}
+            <Sider
+                theme="light"
+                width={250}
+                style={{
+                    height: '100vh',
+                    position: 'fixed',
+                    left: 0,
+                    top: 0,
+                    bottom: 0,
+                    backgroundColor: '#ffffff',
+                    borderRight: '1px solid #e8eef3',
+                    zIndex: 100,
+                }}
+            >
+                <div style={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
+                    {/* LOGO THƯƠNG HIỆU */}
+                    <div
+                        onClick={() => navigate('/')}
+                        style={{
+                            height: '64px',
+                            padding: '0 20px',
+                            display: 'flex',
+                            alignItems: 'center',
+                            gap: '12px',
+                            borderBottom: '1px solid #f1f5f9',
+                            cursor: 'pointer',
+                        }}
+                    >
+                        <div
+                            style={{
+                                width: '34px',
+                                height: '34px',
+                                borderRadius: '9px',
+                                background: 'linear-gradient(135deg, #42a874 0%, #2f855a 100%)',
+                                display: 'flex',
+                                alignItems: 'center',
+                                justifyContent: 'center',
+                                color: '#ffffff',
+                                fontSize: '17px',
+                                boxShadow: '0 2px 6px rgba(66, 168, 116, 0.35)',
+                            }}
+                        >
+                            <HeartFilled />
+                        </div>
+                        <span
+                            style={{
+                                fontSize: '20px',
+                                fontWeight: 700,
+                                color: '#1e293b',
+                                letterSpacing: '-0.3px',
+                            }}
+                        >
+                            Smart<span style={{ color: '#42a874' }}>Clinic</span>
+                        </span>
+                    </div>
+
+                    {/* DANH SÁCH MENU */}
+                    <div style={{ flex: 1, overflowY: 'auto', padding: '12px 10px' }}>
+                        <ConfigProvider
+                            theme={{
+                                components: {
+                                    Menu: {
+                                        itemBg: 'transparent',
+                                        itemColor: '#475569',
+                                        itemHoverBg: '#f0fdf4',
+                                        itemHoverColor: '#2f855a',
+                                        itemSelectedBg: '#42a874',
+                                        itemSelectedColor: '#ffffff',
+                                        itemBorderRadius: 8,
+                                        itemMarginBlock: 4,
+                                        itemMarginInline: 4,
+                                        iconSize: 16,
+                                    },
+                                },
+                            }}
+                        >
+                            <Menu
+                                className="smart-sidebar-menu"
+                                theme="light"
+                                mode="inline"
+                                selectedKeys={[location.pathname]}
+                                items={getMenuItems()}
+                                onClick={({ key }) => navigate(key)}
+                                style={{ borderRight: 'none' }}
+                            />
+                        </ConfigProvider>
+                    </div>
+
+                    {/* THÔNG TIN TÀI KHOẢN & NÚT ĐĂNG XUẤT Ở ĐÁY MENU */}
+                    <div
+                        style={{
+                            padding: '16px',
+                            borderTop: '1px solid #f1f5f9',
+                            backgroundColor: '#ffffff',
+                        }}
+                    >
+                        <div style={{ marginBottom: '12px', paddingLeft: '4px' }}>
+                            <div style={{ fontWeight: 600, fontSize: '14px', color: '#1e293b' }}>
+                                {user?.username}
+                            </div>
+                            <div style={{ fontSize: '12px', color: '#64748b' }}>
+                                Vai trò: <span style={{ color: '#42a874', fontWeight: 500 }}>{getRoleLabel(user?.role)}</span>
+                            </div>
+                        </div>
+
+                        <Popconfirm
+                            title="Xác nhận đăng xuất"
+                            description="Bạn có chắc chắn muốn đăng xuất khỏi hệ thống không?"
+                            onConfirm={handleLogout}
+                            okText="Đăng xuất"
+                            cancelText="Hủy"
+                            placement="topRight"
+                        >
+                            <Button
+                                block
+                                icon={<LogoutOutlined />}
+                                className="logout-soft-btn"
+                                style={{
+                                    height: '38px',
+                                    borderRadius: '8px',
+                                    backgroundColor: '#fef2f2',
+                                    borderColor: '#fecaca',
+                                    color: '#dc2626',
+                                    fontWeight: 500,
+                                }}
+                            >
+                                Đăng xuất
+                            </Button>
+                        </Popconfirm>
+                    </div>
                 </div>
-                <Menu theme="dark" mode="inline" selectedKeys={[location.pathname]} items={getMenuItems()} onClick={({ key }) => navigate(key)} style={{ padding: '16px 0' }} />
             </Sider>
 
-            {/* CONTENT BÊN PHẢI */}
-            <Layout style={{ marginLeft: 250 }}>
-                
+            {/* KHU VỰC NỘI DUNG BÊN PHẢI */}
+            <Layout style={{ marginLeft: 250, background: '#f4f7f9' }}>
                 {/* HEADER */}
-                <Header style={{ background: '#fff', padding: '0 24px', display: 'flex', justifyContent: 'flex-end', alignItems: 'center', position: 'sticky', top: 0, zIndex: 1, boxShadow: '0 1px 4px rgba(0,21,41,0.08)' }}>
-                    <span style={{ marginRight: '16px', fontWeight: '500', color: '#4a5568' }}>
-                        Xin chào, <strong style={{ color: '#3a7668' }}>{user?.username}</strong> ({user?.role})
-                    </span>
-                    
-                    {/* BỌC NÚT ĐĂNG XUẤT BẰNG POPCONFIRM */}
-                    <Popconfirm
-                        title="Xác nhận đăng xuất"
-                        description="Bạn có chắc chắn muốn đăng xuất khỏi hệ thống không?"
-                        onConfirm={handleLogout}
-                        okText="Đăng xuất"
-                        cancelText="Hủy"
-                        placement="bottomRight"
-                    >
-                        <Button type="primary" danger icon={<LogoutOutlined />} style={{ borderRadius: '6px' }}>
-                            Đăng Xuất
-                        </Button>
-                    </Popconfirm>
+                <Header
+                    style={{
+                        background: '#ffffff',
+                        padding: '0 28px',
+                        height: '64px',
+                        display: 'flex',
+                        justifyContent: 'space-between',
+                        alignItems: 'center',
+                        position: 'sticky',
+                        top: 0,
+                        zIndex: 99,
+                        borderBottom: '1px solid #e8eef3',
+                    }}
+                >
+                    <div style={{ fontSize: '18px', fontWeight: 700, color: '#1e293b' }}>
+                        {getPageTitle(location.pathname)}
+                    </div>
 
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+                        <div style={{ textAlign: 'right', lineHeight: '1.3' }}>
+                            <div style={{ fontWeight: 600, fontSize: '14px', color: '#1e293b' }}>
+                                {user?.username}
+                            </div>
+                            <div style={{ fontSize: '12px', color: '#42a874', fontWeight: 500 }}>
+                                {getRoleLabel(user?.role)}
+                            </div>
+                        </div>
+                        <Avatar
+                            size={38}
+                            style={{
+                                backgroundColor: '#42a874',
+                                color: '#ffffff',
+                                fontWeight: 700,
+                                fontSize: '15px',
+                            }}
+                        >
+                            {userInitial}
+                        </Avatar>
+                    </div>
                 </Header>
 
+                {/* NỘI DUNG CHÍNH */}
                 <Content style={{ margin: '24px', overflow: 'initial' }}>
-                    <div style={{ padding: '24px', background: '#fff', borderRadius: '8px', minHeight: 'calc(100vh - 112px)', boxShadow: '0 2px 8px rgba(0,0,0,0.05)' }}>
-                        <Outlet /> 
+                    <div
+                        style={{
+                            padding: '24px',
+                            background: '#ffffff',
+                            borderRadius: '12px',
+                            minHeight: 'calc(100vh - 112px)',
+                            border: '1px solid #e8eef3',
+                            boxShadow: '0 1px 3px rgba(15, 23, 42, 0.03)',
+                        }}
+                    >
+                        <Outlet />
                     </div>
                 </Content>
-                
             </Layout>
         </Layout>
     );
