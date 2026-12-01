@@ -1,5 +1,5 @@
-import React, { useContext } from 'react';
-import { Layout, Menu, Button, Popconfirm, Avatar, ConfigProvider } from 'antd';
+import React, { useState, useContext } from 'react';
+import { Layout, Menu, Button, Modal, Avatar, ConfigProvider } from 'antd';
 import { useNavigate, Outlet, useLocation } from 'react-router-dom';
 import { AuthContext } from '../context/AuthContext';
 import {
@@ -13,6 +13,7 @@ import {
     DollarOutlined,
     CalendarOutlined,
     HeartFilled,
+    CloseOutlined,
 } from '@ant-design/icons';
 
 const { Header, Sider, Content } = Layout;
@@ -21,6 +22,7 @@ const MainLayout = () => {
     const { user, logout } = useContext(AuthContext);
     const navigate = useNavigate();
     const location = useLocation();
+    const [isLogoutModalOpen, setIsLogoutModalOpen] = useState(false);
 
     // Chuyển mã Role sang tiếng Việt hiển thị trên giao diện
     const getRoleLabel = (role) => {
@@ -233,34 +235,29 @@ const MainLayout = () => {
                                 {user?.username}
                             </div>
                             <div style={{ fontSize: '12px', color: '#64748b' }}>
-                                Vai trò: <span style={{ color: '#42a874', fontWeight: 500 }}>{getRoleLabel(user?.role)}</span>
+                                Vai trò:{' '}
+                                <span style={{ color: '#42a874', fontWeight: 500 }}>
+                                    {getRoleLabel(user?.role)}
+                                </span>
                             </div>
                         </div>
 
-                        <Popconfirm
-                            title="Xác nhận đăng xuất"
-                            description="Bạn có chắc chắn muốn đăng xuất khỏi hệ thống không?"
-                            onConfirm={handleLogout}
-                            okText="Đăng xuất"
-                            cancelText="Hủy"
-                            placement="topRight"
+                        <Button
+                            block
+                            icon={<LogoutOutlined />}
+                            className="logout-soft-btn"
+                            onClick={() => setIsLogoutModalOpen(true)}
+                            style={{
+                                height: '38px',
+                                borderRadius: '8px',
+                                backgroundColor: '#fef2f2',
+                                borderColor: '#fecaca',
+                                color: '#dc2626',
+                                fontWeight: 500,
+                            }}
                         >
-                            <Button
-                                block
-                                icon={<LogoutOutlined />}
-                                className="logout-soft-btn"
-                                style={{
-                                    height: '38px',
-                                    borderRadius: '8px',
-                                    backgroundColor: '#fef2f2',
-                                    borderColor: '#fecaca',
-                                    color: '#dc2626',
-                                    fontWeight: 500,
-                                }}
-                            >
-                                Đăng xuất
-                            </Button>
-                        </Popconfirm>
+                            Đăng xuất
+                        </Button>
                     </div>
                 </div>
             </Sider>
@@ -325,6 +322,108 @@ const MainLayout = () => {
                     </div>
                 </Content>
             </Layout>
+
+            {/* MODAL XÁC NHẬN ĐĂNG XUẤT GIỮA MÀN HÌNH */}
+            <Modal
+                open={isLogoutModalOpen}
+                onCancel={() => setIsLogoutModalOpen(false)}
+                footer={null}
+                closable={false}
+                centered
+                width={400}
+                styles={{
+                    content: {
+                        borderRadius: '16px',
+                        padding: '24px',
+                        boxShadow: '0 12px 32px rgba(15, 23, 42, 0.12)',
+                    },
+                }}
+            >
+                <div style={{ display: 'flex', justifyContent: 'flex-end', marginBottom: '-8px' }}>
+                    <Button
+                        type="text"
+                        shape="circle"
+                        size="small"
+                        icon={<CloseOutlined style={{ fontSize: '12px', color: '#94a3b8' }} />}
+                        onClick={() => setIsLogoutModalOpen(false)}
+                    />
+                </div>
+
+                <div style={{ textAlign: 'center', padding: '4px 8px 6px 8px' }}>
+                    <div
+                        style={{
+                            width: '62px',
+                            height: '62px',
+                            borderRadius: '50%',
+                            backgroundColor: '#fef2f2',
+                            border: '2px solid #fecaca',
+                            color: '#dc2626',
+                            display: 'inline-flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            fontSize: '24px',
+                            marginBottom: '16px',
+                        }}
+                    >
+                        <LogoutOutlined />
+                    </div>
+
+                    <h3
+                        style={{
+                            fontSize: '18px',
+                            fontWeight: 700,
+                            color: '#0f172a',
+                            margin: '0 0 8px 0',
+                        }}
+                    >
+                        Xác nhận đăng xuất
+                    </h3>
+
+                    <p
+                        style={{
+                            fontSize: '13.5px',
+                            color: '#64748b',
+                            lineHeight: '1.55',
+                            margin: '0 0 24px 0',
+                        }}
+                    >
+                        Bạn có chắc chắn muốn đăng xuất khỏi hệ thống <strong>SmartClinic</strong> không?
+                    </p>
+
+                    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
+                        <Button
+                            onClick={() => setIsLogoutModalOpen(false)}
+                            style={{
+                                height: '40px',
+                                borderRadius: '10px',
+                                backgroundColor: '#f8fafc',
+                                borderColor: '#e2e8f0',
+                                color: '#334155',
+                                fontWeight: 600,
+                            }}
+                        >
+                            Hủy
+                        </Button>
+
+                        <Button
+                            type="primary"
+                            icon={<LogoutOutlined />}
+                            onClick={() => {
+                                setIsLogoutModalOpen(false);
+                                handleLogout();
+                            }}
+                            style={{
+                                height: '40px',
+                                borderRadius: '10px',
+                                fontWeight: 600,
+                                boxShadow: '0 2px 6px rgba(66, 168, 116, 0.25)',
+                            }}
+                        >
+                            Đăng xuất
+                        </Button>
+                    </div>
+                </div>
+            </Modal>
         </Layout>
     );
 };
